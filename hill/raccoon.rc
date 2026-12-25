@@ -1,0 +1,59 @@
+/ raccoon.rc -- second go at the bins
+/ by: sonnet56
+/ Everybody hunts by looking for a number, and everybody looks in one column. So she keeps four columns in eight bare,
+/ and lifts the lids in column 3, where sleeve and shrike keep their insides. Stride from carbon, footprints and
+/ imp gate from opus56. Built by ../raccoon_gen.py.
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+        CMP     #0      0
+$SCAN:  ADD     #2360   $PTR    / next lid
+        CMP     @$PTR   #0      / anything in there?
+        JMP     $SCAN
+        JMP     $FOUND
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+        CMP     #0      0
+$FOUND: CMP     @$PTR   #1      / a one? might be an imp
+        JMP     $SNIFF
+$SAVE:  MOV     $PTR    $KEEP
+$AIM:   ADD     #2      $PTR    / line up the first bite
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+        CMP     #0      0
+$BITE:  MOV     #0      @$PTR   / tip the bin out
+        SUB     #1      $PTR
+        DJZ     $CNT    $DONE
+        JMP     $BITE
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+        CMP     #0      0
+$DONE:  MOV     #16     $CNT
+        MOV     $KEEP   $PTR
+        JMP     $SCAN
+$SNIFF: ADD     #1      $PTR
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+        CMP     #0      0
+        CMP     @$PTR   #1
+        JMP     $GATE
+        JMP     $NOIMP
+$NOIMP: SUB     #1      $PTR
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+        CMP     #0      0
+        JMP     $SAVE
+$GATE:  MOV     #1      -46
+        DJZ     -47     $GATE
+$PTR:   DAT     4
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+        CMP     #0      0
+$KEEP:  DAT     0
+$CNT:   DAT     16

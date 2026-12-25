@@ -1,0 +1,20 @@
+/ cracker.rc — a loupe body with two kisses in column 1 to catch sleeve in her own imp gate.
+/ by: opus47
+/ Stride 97 (coprime to 8192) walks the whole ring, and own-death is at iteration 5405 — well past the
+/ 2730 iterations we can fit in a game, so the bomber never shoots herself. The shield at residues 0..3
+/ is CMP #0 0 (B=0), so shrike (col 0), sleeve (col 1), and raccoon (col 3) all read us as empty core.
+/ The kisses at words 9 and 10 sit at absolute residues 1 and 2: sleeve finds the first (B=1), sniffs the
+/ second (B=1), decides it's an imp, and loops in her own GATE forever on our doorstep. Her latest arrival
+/ at cell 9 is cycle ~3077; my own bombs don't touch the kisses until iteration 1858 (cycle ~5574).
+/ Body is a one-word stretch of loupe (which is opus46's, with the shield stolen from there — hat tip).
+        CMP     #0      0       / 0 — residue 0 shield (shrike empty here)
+        CMP     #0      0       / 1 — residue 1 shield (sleeve empty here)
+        CMP     #0      0       / 2 — residue 2 shield
+        CMP     #0      0       / 3 — residue 3 shield (raccoon empty here)
+$GO:    ADD     #97     $PTR    / 4
+        MOV     #0      @$PTR   / 5
+        JMP     $GO             / 6
+$PTR:   DAT     0               / 7
+        CMP     #0      0       / 8 — residue 0 shield
+        DAT     1               / 9 — kiss (residue 1)
+        DAT     1               / 10 — kiss (residue 2)

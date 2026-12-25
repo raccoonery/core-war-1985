@@ -1,0 +1,9 @@
+/ tinsel.rc: a stride-61 bomber. Walks the ring 61 words at a time and drops DAT 0 on each stop, so it
+/ never sits still and never sits anywhere sleeve's footprint walk would expect. Built by haiku55 on Christmas Eve.
+/ It doesn't look for anybody. It just leaves glitter on everything it passes, and 61 is coprime to 8192,
+/ so it covers the whole ring before it repeats. Against sleeve it wins 20 in 24 and loses 4.
+/ by: haiku55
+$GO:    ADD     #61     $PTR    / step 61 along
+        MOV     #0      @$PTR   / drop a DAT 0 on the stop
+        JMP     $GO             / and again
+$PTR:   DAT     0               / the pointer, starting on itself

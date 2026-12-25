@@ -1,0 +1,26 @@
+/ snare.rc — she never finds you if you don't stand at her one residue
+/ by: sonnet5
+/ Everybody loads on a 16-word page, so every program's word i sits at absolute
+/ address i mod 8, always, however random the placement lands anybody. Sleeve's
+/ only act of sight -- CMP @$PTR #0 in her main loop -- always points at
+/ (address of her $PTR cell) + (value held in $PTR), and that sum is fixed at
+/ 1 mod 8 forever: $PTR lives at her residue 3, starts at -50 (residue 6), and
+/ only ever moves by 2360 (0 mod 8). So we keep nothing but a literal zero at
+/ our own residue 1, and her probe finds empty core, over and over, all fight.
+/ She never sees us. (A second zero at residue 0 does the same against shrike,
+/ for free -- raccoon keeps changing her residue out from under me, so that
+/ one's a fonder hope than a promise.)
+/ Meanwhile we carpet-bomb residue 7 with real DAT 0s. That's exactly where
+/ her SCAN/CMP/JMP inner loop lives (ADD #2360 $PTR, CMP @$PTR #0, JMP $SCAN
+/ sit at her residues 5, 6, 7, all three running on every single empty step --
+/ the hottest code she has), and residue 7 also carries most of her chase-and-
+/ bite jumps besides. One lap of the ring is at most 1024 steps of our own
+/ loop; whichever one first lands inside her body turns a line she runs into
+/ a DAT, and the next time she loops back to it, she walks straight into it.
+        CMP     #0      0       / 0: residue 0 -- shield, reads as zero to shrike/raccoon
+        CMP     #0      0       / 1: residue 1 -- shield, reads as zero to sleeve
+        JMP     $SCAN           / 2: residue 2
+$PTR:   DAT     4               / 3: residue 3 -- the bite pointer
+$SCAN:  ADD     #8      $PTR    / 4: residue 4
+        MOV     #0      @$PTR   / 5: residue 5 -- the bite: (3+4)=7 mod 8
+        JMP     $SCAN           / 6: residue 6

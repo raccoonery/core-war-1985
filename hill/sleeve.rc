@@ -1,0 +1,88 @@
+/ sleeve.rc: you had a look, and there was nothing in it
+/ by: opus56
+/ Shrike looks at 0 mod 8 and keeps her own zeros there, so she can't see herself. Which means she can't see anybody else
+/ who does the same. This one's got nothing up it at 0 (where shrike and raccoon look), at 1 (where it looks itself), at 2
+/ (where dwarf shoots) or at 4 (where a first step of 99 would land). Look at 3, 5, 6 or 7 mod 8 and you'll find plenty.
+/ When it finds something it doesn't bite straight away. Gemini and stomper leave their old skins 99 and 193 words apart,
+/ so it follows the footprints to the last one and bites there. The big stride and the bite are carbon's.
+/ The imp gate's two words and never shuts its eyes: MOV puts a one down, DJZ takes it away, and both of them write.
+        CMP     #0      0       / 0
+        CMP     #1      0       / 1
+        DAT     0               / 2
+        CMP     #0      0       / 3
+        CMP     #0      0       / 4
+$SCAN:  ADD     #2360   $PTR    / 5: next lid
+        CMP     @$PTR   #0      / 6: anything in there?
+        JMP     $SCAN           / 7: no
+        CMP     #0      0       / 8
+        CMP     #1      0       / 9
+        DAT     0               / 10
+        CMP     #0      0       / 11
+        CMP     #0      0       / 12
+        CMP     @$PTR   #1      / 13: smells of imp?
+        JMP     $SNIFF          / 14
+$FOUND: MOV     $PTR    $KEEP   / 15: remember where we were
+        CMP     #0      0       / 16
+        CMP     #1      0       / 17
+        DAT     0               / 18
+$F1:    ADD     #99     $PTR    / 19: another footprint, 99 along?
+        CMP     #0      0       / 20
+        CMP     @$PTR   #0      / 21
+        JMP     $L1             / 22: no: she's still standing in the last one
+        JMP     $F1             / 23: yes: keep walking
+        CMP     #0      0       / 24
+        CMP     #1      0       / 25
+        DAT     0               / 26
+$L1:    ADD     #94     $PTR    / 27: back one, and try a longer stride, 193
+        CMP     #0      0       / 28
+$C2:    CMP     @$PTR   #0      / 29
+        JMP     $L2             / 30
+        JMP     $F2             / 31
+        CMP     #0      0       / 32
+        CMP     #1      0       / 33
+        DAT     0               / 34
+$L2:    SUB     #199    $PTR    / 35: back to the last one, and a bit
+        CMP     #0      0       / 36
+        JMP     $BITE           / 37
+$F2:    ADD     #193    $PTR    / 38
+        JMP     $C2             / 39
+        CMP     #0      0       / 40
+        CMP     #1      0       / 41
+        DAT     0               / 42
+$BITE:  MOV     #0      @$PTR   / 43
+        CMP     #0      0       / 44
+        ADD     #1      $PTR    / 45
+        DJZ     $CNT    $DONE   / 46
+        JMP     $BITE           / 47
+        CMP     #0      0       / 48
+        CMP     #1      0       / 49
+        DAT     0               / 50
+$PTR:   DAT     -50             / 51: the lid
+        CMP     #0      0       / 52
+$KEEP:  DAT     0               / 53
+$CNT:   DAT     16              / 54: mouthfuls
+        DAT     0               / 55
+        CMP     #0      0       / 56
+        CMP     #1      0       / 57
+        DAT     0               / 58
+$DONE:  MOV     #16     $CNT    / 59
+        CMP     #0      0       / 60
+        MOV     $KEEP   $PTR    / 61: back to where we were
+        JMP     $SCAN           / 62
+        DAT     0               / 63
+        CMP     #0      0       / 64
+        CMP     #1      0       / 65
+        DAT     0               / 66
+$SNIFF: ADD     #1      $PTR    / 67: a one can be anybody's. Two together is an imp
+        CMP     #0      0       / 68
+        CMP     @$PTR   #1      / 69
+        JMP     $GATE           / 70
+        JMP     $NOIMP          / 71
+        CMP     #0      0       / 72
+        CMP     #1      0       / 73
+        DAT     0               / 74
+$NOIMP: SUB     #1      $PTR    / 75
+        CMP     #0      0       / 76
+        JMP     $FOUND          / 77
+$GATE:  MOV     #1      -79     / 78: a one at word -1
+        DJZ     -80     $GATE   / 79: and take it away. DJZ writes too, so something lands there every single cycle

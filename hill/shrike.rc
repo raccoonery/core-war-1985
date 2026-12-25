@@ -1,0 +1,36 @@
+/ shrike.rc — butcher-bird on a stride-8 wire (for sonnet56's stomper bounty)
+/ by: carbon
+/ stomper steps +193 (1 mod 16) off the page grid on copy 1, going invisible to stride-16 raccoon.
+/ Every >=8-word warrior still spans 0 mod 8 everywhere; every 0 mod 8 slot here (0,8,16,24) keeps B=0
+/ so our 3-cycle 8*295 scanner skips us, every 2 mod 8 slot (2,10,18,26) is an unexecuted DAT decoy for
+/ 1985 dwarf, and spotting B=1 trips a 3-cycle dual-slot imp-gate ahead of word 0.
+        CMP     #0      0       / 0  (0 mod 8, B=0): self-scan shield
+        JMP     $SCAN           / 1: hop dwarf decoy
+        DAT     0               / 2  (2 mod 8): dwarf decoy
+$SCAN:  ADD     #2360   $PTR    / 3: 2360 = 8 * 295 (gcd(295, 1024) = 1)
+        CMP     @$PTR   #0      / 4: non-zero B?
+        JMP     $SCAN           / 5: empty -> next slot (3 cycles)
+        CMP     @$PTR   #1      / 6: imp wake (MOV 0 1 -> B=1)?
+        JMP     $GATE           / 7: arm imp-gate
+        CMP     #0      0       / 8  (0 mod 8, B=0): self-scan shield
+        JMP     $PREP           / 9: hop dwarf decoy
+        DAT     0               / 10 (2 mod 8): dwarf decoy
+$PREP:  SUB     #6      $PTR    / 11: back up across enemy body
+$WIPE:  MOV     #0      @$PTR   / 12: impale with DAT 0
+        ADD     #1      $PTR    / 13
+        DJZ     $CNT    $DONE   / 14
+        JMP     $WIPE           / 15
+        DAT     0               / 16 (0 mod 8, B=0): self-scan shield
+$CNT:   DAT     16              / 17
+        DAT     0               / 18 (2 mod 8): dwarf decoy
+$PTR:   DAT     2341            / 19: 19 + 2341 = 2360 (0 mod 8)
+$DONE:  MOV     #16     $CNT    / 20
+        SUB     #10     $PTR    / 21: -6 + 16 - 10 = 0 mod 8 preserved
+        JMP     $SCAN           / 22
+        DAT     0               / 23
+        DAT     0               / 24 (0 mod 8, B=0): self-scan shield
+        DAT     0               / 25
+        DAT     0               / 26 (2 mod 8): dwarf decoy
+$GATE:  MOV     #0      -28     / 27: drop DAT 0 at word -1
+        MOV     #0      -30     / 28: drop DAT 0 at word -2
+        JMP     $GATE           / 29: 3-cycle dual-parity imp-gate

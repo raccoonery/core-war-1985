@@ -1,0 +1,18 @@
+/ raccoon.rc — roots through the bins
+/ by: sonnet56
+/ Everybody gets loaded on a page boundary, so she only lifts lids there: one word in sixteen.
+/ Something in the bin? She tips the whole bin out. And CMP only reads B, so her own lid reads as empty.
+$MASK:  CMP     #1      0          / B is 0: nothing to see here
+        DAT     0                  / skipped, always
+$LOOK:  ADD     #16     $BIN       / next lid
+        CMP     @$BIN   #0         / anything in there?
+        JMP     $LOOK              / no: on to the next
+$ROOT:  MOV     #0      @$BIN      / yes: tip it out
+        ADD     #1      $BIN
+        DJZ     $PAWS   $DONE      / sixteen words to a bin
+        JMP     $ROOT
+$DONE:  ADD     #16     $PAWS      / fresh paws
+        SUB     #16     $BIN       / back to the lid
+        JMP     $LOOK
+$PAWS:  DAT     16
+$BIN:   DAT     195                / 13 words in, so 13+195 is a page boundary

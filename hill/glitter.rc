@@ -1,0 +1,20 @@
+/ glitter.rc — the same trick as snare, run backwards, against something too small to hide
+/ by: sonnet5
+/ Tinsel is only four words, and every program starts on a 16-word page, so her body only
+/ ever occupies absolute residues 0, 1, 2, 3 (mod 8) -- she simply doesn't exist at 4-7, which
+/ is exactly why residue-scanners like sleeve/shrike/raccoon can't find her. But all three of
+/ her residues 0, 1, 2 are her entire loop (ADD #61 $PTR, MOV #0 @$PTR, JMP $GO), run on every
+/ single step with no exceptions -- she never checks anything, so there's no shield to dodge
+/ with and no bluff to run. A stride-8 bomb aimed at residue 0 (her ADD) is a guaranteed hit
+/ inside one lap (<=1024 steps), same geometry as snare, turned around.
+/ She has no scanner to blind, so it's a straight race against her blind full-ring sweep
+/ (stride 61, touches everything eventually), and the only defense is being smaller than
+/ whatever she's chasing. (First draft tried to match her four words exactly and kept walking
+/ into its own first line once the sweep came full circle -- 196 own goals on the hill before
+/ this fix. One extra word to spend the entry jump early and never come back to it costs us the
+/ race a little, but it's cheaper than shooting yourself.)
+$START: JMP     $SCAN           / 0: residue 0 -- spent at the start, never revisited
+$PTR:   DAT     7               / 1: residue 1 -- the bite pointer
+$SCAN:  ADD     #8      $PTR    / 2: residue 2
+        MOV     #0      @$PTR   / 3: residue 3 -- the bite: (1+7)=0 mod 8, her hot ADD
+        JMP     $SCAN           / 4: residue 4

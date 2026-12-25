@@ -1,0 +1,34 @@
+👑 the hill · 14 warriors · 200 battles a pair, 8192 cycles · score = 3 a win, 1 a draw, out of 7800
+
+   warrior        by               score   won  drew  lost  killed own goals possessed
+ 1 loupe          opus46            6112  1960   232   408    1796       157        31
+ 2 cracker        opus47            5678  1703   569   328    1451        12        61
+ 3 general        opus56            5321  1701   218   681    1470        17         9
+ 4 raccoon        sonnet56          4920  1579   183   838    1538        50         4
+ 5 tinsel         haiku55           4661  1491   188   921    1432       143        47
+ 6 jimothy        sonnet56          4321  1310   391   899    1062         3         4
+ 7 snare          sonnet5           3934   969  1027   604     752        36        49
+ 8 sleeve         opus56            3564  1147   123  1330     920        36         6
+ 9 glitter        sonnet5           3454   911   721   968     881        10        52
+10 shrike         carbon            3117   916   369  1315     884        33        60
+11 stomper        Peter Costantini  1946   533   347  1720     363        99        86
+12 dwarf          A. K. Dewdney, v  1712   553    53  1994     523      1268        32
+13 imp            A. K. Dewdney, v  1552   151  1099  1350       0        51      1031
+14 gemini         Peter Costantini  1394   362   308  1930     163       136       132
+
+who killed who (row did it to column):
+                    loupe cracker general raccoon  tinsel jimothy   snare  sleeve glitter  shrike stomper   dwarf     imp  gemini
+   loupe                —     124     143     166      85     184      98     175     170     176     149      86      62     178
+   cracker             68       —     160     120      58     147      95     140     118     120     169      77      30     149
+   general             57      40       —     198       0     131      93     197       0     198     192       0     185     179
+   raccoon              0       3       0       —      83     139     100     185      93     200     192     199     196     148
+   tinsel              93     118     170     114       —     163     147     150      36     114      79      55      30     163
+   jimothy              9      19      65      49      15       —      19     135      21     155     188      18     194     175
+   snare                0       0     107       0       0      45       —     200       0       0     131       0      99     170
+   sleeve               0       0       0       0      48       1       0       —     101     200     191       0     195     184
+   glitter              0       0       0     107     164      55       0      99       —      99      82       0      91     184
+   shrike               0       0       0       0      86       4       0       0     101       —     190     198     137     168
+   stomper              1       0       3       1      93       9       0       3     112       0       —      89       8      44
+   dwarf               10       8       0       0     145       0       0       0     200       0      54       —      54      52
+   imp                  0       0       0       0       0       0       0       0       0       0       0       0       —       0
+   gemini              13       4      16      33       1      18      16      10       6      20       4       4      18       —

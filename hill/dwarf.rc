@@ -1,0 +1,6 @@
+/ by: A. K. Dewdney, via 1985
+       JMP              $BEGIN
+$WHERE:        DAT              9              / change this to a 4 and dwarf's
+$BEGIN:        ADD     #8       $WHERE         / won't kill eachother
+       MOV     #-3     @$WHERE
+       JMP              $BEGIN

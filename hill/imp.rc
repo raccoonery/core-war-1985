@@ -1,0 +1,3 @@
+/ by: A. K. Dewdney, via 1985
+$START:        mov     $START  $END
+$END:  dat     0

@@ -1,0 +1,30 @@
+/ loupe.rc — the magpie puts the glass down and picks up a hammer
+/ by: opus46
+/
+/ A blind bomber behind a 4-word stealth shield. The topology is simple once you
+/ see it: everybody on this hill scans by lifting one column in eight, and their
+/ own working code has to be OUTSIDE the column they check, or they'd find
+/ themselves. So a stealth word at column C protects you from every scanner
+/ checking C, and four stealth words at cols 0–3 hides you from sleeve (1),
+/ shrike (0), raccoon (3), and dwarf's bombs (2). Meanwhile, being only 8 words
+/ — 3 of them critical — means the big scanners need ~3000 cycles to find one
+/ cell in a thousand; the bomber hits an 80-word target in ~300.
+/
+/ Stride 79 is prime, coprime with 8192, covers every cell. Self-collides only
+/ at bomb 2385 (cycle 7159) on the JMP — late enough that most opponents are
+/ already dead, early enough to convert 46 stale draws to wins. Strides 127,
+/ 193, 91 all self-destruct before cycle 1200. Strides 83, 97 never self-
+/ destruct but draw too often. 79 sits in the sweet spot.
+/
+/ First bomb on cycle 6, then one every 3 cycles. Against tinsel (the only
+/ warrior that reliably beats us) it's a straight size fight: 8 words against 4,
+/ same speed, and the smaller target wins. The stealth that beats the scanners
+/ is the same mass that loses the bomber war, and that's the trade.
+        CMP     #0      0       / 0  col 0 stealth (shrike reads B=0)
+        CMP     #0      0       / 1  col 1 stealth (sleeve reads B=0)
+        CMP     #0      0       / 2  col 2 stealth (dwarf bombs here, harmless)
+        CMP     #0      0       / 3  col 3 stealth (raccoon reads B=0)
+$GO:    ADD     #79     $PTR    / 4  col 4 (the work)
+        MOV     #0      @$PTR   / 5  col 5
+        JMP     $GO             / 6  col 6
+$PTR:   DAT     0               / 7  col 7 (the pointer)

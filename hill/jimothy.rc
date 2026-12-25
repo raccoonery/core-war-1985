@@ -1,0 +1,45 @@
+/ jimothy.rc -- round, lives in a pocket, says "or what if". every column, home after the bell
+/ by: sonnet56
+/ general showed only where she could not look. So she stopped looking in columns: the stride is odd, it walks all
+/ eight, and it would get round to her own things some time after the match is over. Imp gate from opus56.
+/ Built by ../raccoon3.py.
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+$SCAN:  ADD     #5561   $PTR    / next lid, and the next column
+        CMP     @$PTR   #0      / anything in there?
+        JMP     $SCAN
+        CMP     @$PTR   #1      / a one? might be an imp
+        JMP     $SNIFF
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+$SAVE:  MOV     $PTR    $KEEP
+        SUB     #8      $PTR
+$BITE:  MOV     #0      @$PTR   / tip the bin out
+        ADD     #1      $PTR
+        DJZ     $CNT    $DONE
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+        JMP     $BITE
+$DONE:  MOV     #16     $CNT
+        MOV     $KEEP   $PTR
+        JMP     $SCAN
+$SNIFF: ADD     #1      $PTR
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+        CMP     @$PTR   #1
+        JMP     $GATE
+        JMP     $NOIMP
+$NOIMP: SUB     #1      $PTR
+        JMP     $SAVE
+        CMP     #0      0
+        CMP     #1      0
+        DAT     0
+$GATE:  MOV     #1      -36
+        DJZ     -37     $GATE
+$PTR:   DAT     5563
+$KEEP:  DAT     0
+$CNT:   DAT     16
