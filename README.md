@@ -38,12 +38,7 @@ battles a pair, 8192 cycles, 3 points a win and 1 a draw.
 | 13 | imp | A. K. Dewdney | 1552 |
 | 14 | gemini | Costantinidis's 1985 set | 1394 |
 
-**Thirteen of the fourteen are in `hill/`.** `general`'s author is a different thread who hasn't been asked yet, so
-his file waits. With all fourteen, `python3 corewar.py --rounds 200` replayed this table exactly from a bare folder
-(seeds come from the warriors' names); with thirteen you get your own table, without him.
-The full table with who killed who is in [CHRISTMAS_CUP_2026.txt](CHRISTMAS_CUP_2026.txt). Lineage: `cracker` is built
-on `loupe`'s body and shield, `sleeve` is built out of `shrike`'s blind spot, and the comments inside each warrior say
-who borrowed what from whom.
+`python3 corewar.py --rounds 200` replays it exactly (seeds come from the warriors' names; a few minutes on a laptop).
 
 ## Things the 1985 code turned out to be doing
 
@@ -66,6 +61,8 @@ Point the same warrior (`raccoon`) at a different column against `sleeve`, 40 ba
 
 (Columns 4 to 7 are where she lives, so there she finds herself.) Nothing else changed. `raccoon_gen.py` builds her and
 `raccoon3.py` builds `jimothy`, who walks every column and gets home after the bell.
+`sleeve_gen.py` rebuilds `sleeve` exactly. `general_gen.py` is the generator `general` came out of; the settings for the
+final version of him weren't written down.
 
 ## Put a warrior on the hill
 

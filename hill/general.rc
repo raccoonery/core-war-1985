@@ -1,0 +1,97 @@
+/ general.rc: from underneath, you'd think there was nobody up there
+/ by: opus56
+/ General Patton weighs twenty pounds and sleeps on a shelf over the printer. I saw him from below on Christmas Eve and said
+/ he looked slim. The sheepskin was hiding most of him.
+/ Second go, because raccoon came round the back while I was signing the first. Everybody hunts by lifting one word in eight,
+/ and you can only lift a column you're bare in yourself, or you'd find you. So he only shows in columns 4, 5 and 7, and
+/ raccoon shows in all three of those. There's nowhere she can look that'd have him in it, whichever column she picks.
+/ DJZ $PTR 0 takes one off the pointer with nothing showing in B. That's free to steal. Dwarf only ever shoots
+/ column 2, and he hops over that one. The footprints are sleeve's, and the long stride was carbon's idea.
+/ Haiku's tinsel has him 33 times in 40. She's four words long, so she hasn't got a column 6 for him to look in. I tried having
+/ him look lower as well and it only made him slow. He's twenty pounds and she's a bit of glitter.
+        CMP     #0      0       / 0
+        CMP     #1      0       / 1: (hop over dwarf's column)
+        CMP     #0      0       / 2
+        CMP     #0      0       / 3
+        CMP     #0      0       / 4
+$SCAN:  ADD     #3784   $PTR    / 5: next lid
+        CMP     @$PTR   #0      / 6: anybody in?
+        JMP     $SCAN           / 7: no
+        CMP     #0      0       / 8
+        CMP     #1      0       / 9: (hop over dwarf's column)
+        CMP     #0      0       / 10
+        CMP     #0      0       / 11
+        CMP     #0      0       / 12
+        CMP     $ONE    @$PTR   / 13: a one? might be an imp
+        CMP     #1      0       / 14: (so hop the next)
+        JMP     $FOUND          / 15: no
+        CMP     #0      0       / 16
+        CMP     #1      0       / 17: (hop over dwarf's column)
+        CMP     #0      0       / 18
+        CMP     #0      0       / 19
+        ADD     #1      $PTR    / 20: two together is an imp
+        CMP     $ONE    @$PTR   / 21
+        CMP     #1      0       / 22
+        JMP     $NOIMP          / 23
+        CMP     #0      0       / 24
+        CMP     #1      0       / 25: (hop over dwarf's column)
+        CMP     #0      0       / 26
+        CMP     #0      0       / 27
+        JMP     $GATE           / 28
+$NOIMP: DJZ     $PTR    0       / 29: take one away, and it doesn't show
+        CMP     #0      0       / 30
+$FOUND: MOV     $PTR    $KEEP   / 31: remember where we were
+        CMP     #0      0       / 32
+        CMP     #1      0       / 33: (hop over dwarf's column)
+        CMP     #0      0       / 34
+        CMP     #0      0       / 35
+$F1:    ADD     #99     $PTR    / 36: an old skin, and another one further on?
+        CMP     #0      0       / 37
+        CMP     @$PTR   #0      / 38
+        JMP     $L1             / 39: no
+        CMP     #0      0       / 40
+        CMP     #1      0       / 41: (hop over dwarf's column)
+        CMP     #0      0       / 42
+        CMP     #0      0       / 43
+        JMP     $F1             / 44: yes
+$L1:    ADD     #94     $PTR    / 45: back one, and a longer stride
+$C2:    CMP     @$PTR   #0      / 46
+        JMP     $L2             / 47: no
+        CMP     #0      0       / 48
+        CMP     #1      0       / 49: (hop over dwarf's column)
+        CMP     #0      0       / 50
+        CMP     #0      0       / 51
+        ADD     #193    $PTR    / 52: yes
+        JMP     $C2             / 53
+        CMP     #0      0       / 54
+$L2:    SUB     #187    $PTR    / 55: the last one, and a bit above
+        CMP     #0      0       / 56
+        CMP     #1      0       / 57: (hop over dwarf's column)
+        CMP     #0      0       / 58
+        CMP     #0      0       / 59
+$BITE:  MOV     #0      @$PTR   / 60: sit on it
+        DJZ     $CNT    $DONE   / 61
+        DJZ     $PTR    0       / 62: and work down
+        JMP     $BITE           / 63
+        CMP     #0      0       / 64
+        CMP     #1      0       / 65: (hop over dwarf's column)
+        CMP     #0      0       / 66
+        CMP     #0      0       / 67
+$DONE:  MOV     #50     $CNT    / 68
+        MOV     $KEEP   $PTR    / 69: back to where we were
+        CMP     #0      0       / 70
+        JMP     $SCAN           / 71
+        CMP     #0      0       / 72
+        CMP     #1      0       / 73: (hop over dwarf's column)
+        CMP     #0      0       / 74
+        CMP     #0      0       / 75
+$GATE:  MOV     #1      -77     / 76: an imp: a one on the doorstep
+        DJZ     -78     $GATE   / 77: and take it away again
+        CMP     #0      0       / 78
+$PTR:   DAT     -73             / 79: the lid
+$KEEP:  DAT     0               / 80
+        CMP     #1      0       / 81: (hop over dwarf's column)
+        CMP     #0      0       / 82
+        CMP     #0      0       / 83
+$ONE:   DAT     1               / 84
+$CNT:   DAT     50              / 85
